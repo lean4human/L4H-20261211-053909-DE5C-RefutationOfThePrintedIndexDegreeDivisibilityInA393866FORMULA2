@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime ($p_1=2$). There exists $U\\in\\mathbb Q[[x]]$ with $u_0=1$ and $[x^n]U^{p_n}=p_n[x^{n-1}]U^{p_n}$ for all $n\\ge1$; for every such $U$ one has $[x^2]U'/U=25$, and it is not true that for all $n>1$ there is an integer $z$ with $[x^n]U'/U=p_nz$. Indeed $p_2=3\\nmid25$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- The one-based nth prime p_n of the source (\"Let $p_n$ be the $n$th prime,\n-- with $p_1=2$\"); Mathlib's `Nat.nth Nat.Prime` is zero-based.\nnoncomputable def hannaC3Prime (n : ℕ) : ℕ := Nat.nth Nat.Prime (n - 1)\n\n-- Equation (eq:shift), A393866: u_0 = 1 and\n-- [x^n] U^{p_n} = p_n [x^{n-1}] U^{p_n} for n ≥ 1.\ndef hannaC3Shift (U : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 U = 1 ∧\n    ∀ n : ℕ, 1 ≤ n →\n      PowerSeries.coeff n (U ^ hannaC3Prime n) =\n        (hannaC3Prime n : ℚ) * PowerSeries.coeff (n - 1) (U ^ hannaC3Prime n)\n\n-- Refutation of A393866 rev. 17, FORMULA (2) (\"[x^n] U'/U ≡ 0 (mod p_n) for n > 1\"):\n-- the series of (eq:shift) exists, and for it [x^2] U'/U = 25, so the printed\n-- degree-n congruence fails (at n = 2, since 3 ∤ 25).\ndef wishpool_target_prop : Prop :=\n  (∃ U : PowerSeries ℚ, hannaC3Shift U) ∧\n  ∀ U : PowerSeries ℚ, hannaC3Shift U →\n    PowerSeries.coeff 2 (PowerSeries.derivativeFun U * U⁻¹) = 25 ∧\n    ¬ (∀ n : ℕ, 1 < n →\n      ∃ z : ℤ, PowerSeries.coeff n (PowerSeries.derivativeFun U * U⁻¹) =\n        (hannaC3Prime n : ℚ) * (z : ℚ))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-cb92c972678d8e51994c84d99d591be78d2d6c66",
+  "reading": {
+    "en": {
+      "contribution": "The equations give the coefficients of degrees one, two and three as 1, 2 and 10, so the series begins with the coefficients 1, 1, 2, 10 and its logarithmic derivative begins with the coefficients 1, 3, 25. Since 3 does not divide 25, the printed formula fails at index 2. The correct statement uses the degree one less than the index, as in the paper's corollary on the shifted family.",
+      "credit": "Refuted by Haobo Ma and Wenlin Zhang. The formula was printed in Paul D. Hanna's OEIS A393866, revision 17. The note reports an earlier Lean declaration printed_formula_false.",
+      "motivation": "A393866 FORMULA (2) (revision 17) printed the congruence stating that, for every index greater than one, the coefficient of the logarithmic derivative of the series in the degree equal to the index is divisible by the prime at that index; the note checks it and corrects the index.",
+      "statement": "Let $p_n$ be the $n$th prime ($p_1=2$). There exists $U\\in\\mathbb Q[[x]]$ with $u_0=1$ and $[x^n]U^{p_n}=p_n[x^{n-1}]U^{p_n}$ for all $n\\ge1$; for every such $U$ one has $[x^2]U'/U=25$, and it is not true that for all $n>1$ there is an integer $z$ with $[x^n]U'/U=p_nz$. Indeed $p_2=3\\nmid25$.",
+      "title": "Refutation of the printed index-degree divisibility in A393866 FORMULA (2)"
+    },
+    "zh": {
+      "contribution": "由方程得一次、二次、三次系数分别为 1、2、10，故该级数的前几项系数为 1、1、2、10，其对数导数的前几项系数为 1、3、25。因 3 不整除 25，印刷公式在指标为 2 处失败。正确的陈述应使用比指标小一的次数，如论文中关于移位族的推论。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证伪。该公式印于 Paul D. Hanna 的 OEIS A393866 第 17 版。文中提到此前的 Lean 声明 printed_formula_false。",
+      "motivation": "A393866 公式 (2)（第 17 版）印有同余式：当指标大于一时，该级数的对数导数在次数等于指标处的系数被该指标对应的素数整除；本文对其进行检验并更正了指标。",
+      "statement": "设 $p_n$ 为第 $n$ 个素数（$p_1=2$）。存在 $U\\in\\mathbb Q[[x]]$ 满足 $u_0=1$ 且对所有 $n\\ge1$ 有 $[x^n]U^{p_n}=p_n[x^{n-1}]U^{p_n}$；对每个这样的 $U$ 都有 $[x^2]U'/U=25$，并且并非对所有 $n>1$ 都存在整数 $z$ 使 $[x^n]U'/U=p_nz$。事实上 $p_2=3\\nmid25$。",
+      "title": "对 A393866 公式 (2) 所印次数等于指标处整除性的证伪"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-053909-DE5C-RefutationOfThePrintedIndexDegreeDivisibilityInA393866FORMULA2",
+  "review_scope": {
+    "boundary_cases": "The failing index is $n=2$, the first index of the printed formula.",
+    "correspondence": {
+      "conclusion": "The printed degree-$n$ congruence $[x^n]U'/U\\equiv0\\pmod{p_n}$ for all $n>1$ is false; explicitly $[x^2]U'/U=25$ while $p_2=3\\nmid25$. (Existence of the series is included so the refutation is not vacuous.)",
+      "correspondence": "The target asserts that a solution of eq:shift exists, encoded exactly as in c2. It also asserts that every solution has [x^2]U'/U = 25 and fails the printed FORMULA (2) statement `∀ n > 1, ∃ z : ℤ, coeff n (U'/U) = p_n * z`. That is the source's refutation: \"This printed conjecture is false at n=2 ... U'/U=1+3x+25x^2+⋯, and 3∤25\". I checked the values independently. Solving eq:shift gives u_1 = 1, u_2 = 2 (3u_2 + 3 = 9) and u_3 = 10 (5u_3 + 50 = 5·20). Then L_1 = 4 - 1 = 3 and L_2 = 30 - (3 + 2) = 25. With p_2 = `Nat.nth Nat.Prime 1` = 3, which does not divide 25, the negation holds. Including existence prevents the universal part from being vacuously true, and nothing beyond what the source states is claimed. The role other_result and the empty claims list are appropriate, because this refutation is a paragraph in the paper and not a numbered claim.",
+      "definitions": "$p_n$ is the $n$th prime, $p_1=2$. $U\\in\\mathbb Q[[x]]$ satisfies eq:shift: $u_0=1$ and $[x^n]U^{p_n}=p_n[x^{n-1}]U^{p_n}$ for $n\\ge1$. $U'/U$ is formal derivative times formal inverse.",
+      "hypotheses": "The defining equations eq:shift only.",
+      "reviewer": "site-review-x-KGAL88IQtfZmnQVcjPzkiUId2rldl924Ilf3gv_jA",
+      "scope": "Original curated target direct-5463d27f8e2d45a3bc2edce2 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $p_n$ be the $n$th prime ($p_1=2$). There exists $U\\in\\mathbb Q[[x]]$ with $u_0=1$ and $[x^n]U^{p_n}=p_n[x^{n-1}]U^{p_n}$ for all $n\\ge1$; for every such $U$ one has $[x^2]U'/U=25$, and it is not true that for all $n>1$ there is an integer $z$ with $[x^n]U'/U=p_nz$. Indeed $p_2=3\\nmid25$."
+    },
+    "dependencies": "Corollary cor:shift (existence/uniqueness); finite computation of $u_1,u_2,u_3$ and the first three coefficients of $U'/U$.",
+    "domains": "$U\\in\\mathbb Q[[x]]$, $n\\in\\mathbb N$.",
+    "nonvacuity": "Existence is part of the statement (Corollary cor:shift gives the unique rational, integral solution). Values: $u_1=1$ from $n=1$, $u_2=2$ from the $n=2$ equation $3u_2+3=9$, $u_3=10$ per the source.",
+    "preparer": "site-publication-cb92c972678d8e51994c84d99d591be78d2d6c66",
+    "reviewer": "site-review-x-KGAL88IQtfZmnQVcjPzkiUId2rldl924Ilf3gv_jA",
+    "source_sha256": "bc225e5cc5f129ed8b567f9029918b6b0495dcee6d79780e45057b7e210bf6ba",
+    "target_digest": "84ddd1698f797af78ee7058af1b97bd368fea385f1ac95e3622dc64c7432e8d1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 247–251, 192–193",
+    "path": "README.md",
+    "prior_credit": "Refuted by Haobo Ma and Wenlin Zhang. The formula was printed in Paul D. Hanna's OEIS A393866, revision 17. The note reports an earlier Lean declaration printed_formula_false.",
+    "revision": "cb92c972678d8e51994c84d99d591be78d2d6c66",
+    "sha256": "bc225e5cc5f129ed8b567f9029918b6b0495dcee6d79780e45057b7e210bf6ba"
+  },
+  "source_digest": "bc225e5cc5f129ed8b567f9029918b6b0495dcee6d79780e45057b7e210bf6ba",
+  "sources": {
+    "README.md": {
+      "sha256": "bc225e5cc5f129ed8b567f9029918b6b0495dcee6d79780e45057b7e210bf6ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The one-based nth prime p_n of the source (\"Let $p_n$ be the $n$th prime,\n-- with $p_1=2$\"); Mathlib's `Nat.nth Nat.Prime` is zero-based.\nnoncomputable def hannaC3Prime (n : ℕ) : ℕ := Nat.nth Nat.Prime (n - 1)\n\n-- Equation (eq:shift), A393866: u_0 = 1 and\n-- [x^n] U^{p_n} = p_n [x^{n-1}] U^{p_n} for n ≥ 1.\ndef hannaC3Shift (U : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 U = 1 ∧\n    ∀ n : ℕ, 1 ≤ n →\n      PowerSeries.coeff n (U ^ hannaC3Prime n) =\n        (hannaC3Prime n : ℚ) * PowerSeries.coeff (n - 1) (U ^ hannaC3Prime n)\n\n-- Refutation of A393866 rev. 17, FORMULA (2) (\"[x^n] U'/U ≡ 0 (mod p_n) for n > 1\"):\n-- the series of (eq:shift) exists, and for it [x^2] U'/U = 25, so the printed\n-- degree-n congruence fails (at n = 2, since 3 ∤ 25).\ndef wishpool_target_prop : Prop :=\n  (∃ U : PowerSeries ℚ, hannaC3Shift U) ∧\n  ∀ U : PowerSeries ℚ, hannaC3Shift U →\n    PowerSeries.coeff 2 (PowerSeries.derivativeFun U * U⁻¹) = 25 ∧\n    ¬ (∀ n : ℕ, 1 < n →\n      ∃ z : ℤ, PowerSeries.coeff n (PowerSeries.derivativeFun U * U⁻¹) =\n        (hannaC3Prime n : ℚ) * (z : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "84ddd1698f797af78ee7058af1b97bd368fea385f1ac95e3622dc64c7432e8d1"
+  },
+  "target_id": "proposition"
+}
