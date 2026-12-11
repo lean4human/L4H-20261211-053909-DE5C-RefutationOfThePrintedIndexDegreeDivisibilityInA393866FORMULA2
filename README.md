@@ -1,3 +1,19 @@
+# Refutation of the printed index-degree divisibility in A393866 FORMULA (2)
+
+## Original statement
+
+Let $p_n$ be the $n$th prime ($p_1=2$). There exists $U\in\mathbb Q[[x]]$ with $u_0=1$ and $[x^n]U^{p_n}=p_n[x^{n-1}]U^{p_n}$ for all $n\ge1$; for every such $U$ one has $[x^2]U'/U=25$, and it is not true that for all $n>1$ there is an integer $z$ with $[x^n]U'/U=p_nz$. Indeed $p_2=3\nmid25$.
+
+## Source or original work
+
+The cited manuscript, version 2.
+
+## Definitions and assumptions
+
+The defining equations eq:shift only.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
